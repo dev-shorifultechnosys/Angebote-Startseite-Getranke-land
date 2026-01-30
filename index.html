@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angebote - Getränke Land</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#30306B',
+                            red: '#C92A12',
+                            yellow: '#EEBC06',
+                            light: '#F8F9FA',
+                            dark: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Verdana', 'sans-serif'],
+                        script: ['Mervale Script', 'cursive']
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(48, 48, 107, 0.1)',
+                        'glow': '0 0 15px rgba(238, 188, 6, 0.3)',
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
+                        'floating': '0 20px 40px -10px rgba(48, 48, 107, 0.2)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Mervale+Script&display=swap" rel="stylesheet">
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Verdana', sans-serif; }
+        .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(48, 48, 107, 0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(48,48,107,1) 0%, rgba(201,42,18,0.9) 100%);
+        }
+        .prospect-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(48, 48, 107, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 mx-auto w-[1440px] overflow-x-hidden min-h-[1024px] flex flex-col relative">
+
+    <!-- Top Navigation Bar -->
+    <header id="header" class="bg-white shadow-soft sticky top-0 z-50 h-20 flex-shrink-0">
+        <div class="h-full px-8 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 h-full py-2">
+                <img src="https://devshorifultechnosys.com/wp-content/uploads/2026/01/Logo-GetrankeLAND-rund-bunt.png" alt="Getränke Land Logo" class="h-20 w-auto object-contain">
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Startseite</a>
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Marktfinder</a>
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Märkte</a>
+                <a href="#" class="px-4 py-2 text-brand-blue font-bold border-b-2 border-brand-red bg-brand-light/50 rounded-t-lg">Angebote</a>
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Services & Mietartikel</a>
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Jobs</a>
+                <a href="#" class="px-4 py-2 text-gray-600 font-medium hover:text-brand-blue hover:bg-gray-50 rounded-lg transition-colors">Blog</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-4">
+                <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-brand-blue hover:bg-brand-blue hover:text-white transition-colors">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="#" class="hidden xl:flex items-center gap-2 bg-brand-yellow text-brand-blue px-5 py-2 rounded-full font-bold hover:bg-yellow-400 transition-colors shadow-glow">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Markt finden</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col bg-pattern">
+        
+        <!-- Breadcrumb -->
+        <div class="bg-white border-b border-gray-200 px-8 py-3 flex items-center gap-2 text-sm">
+            <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors">Startseite</a>
+            <span class="text-gray-300">/</span>
+            <span class="text-brand-blue font-bold">Angebote</span>
+        </div>
+
+        <!-- Hero / Current Brochure Section -->
+        <section id="offers-hero" class="relative bg-brand-blue pt-16 pb-24 px-8 overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 w-2/3 h-full opacity-10 pointer-events-none">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/483b825f66-41c8e7f35c79a1cbfff4.png" class="w-full h-full object-cover mix-blend-overlay" alt="Background pattern">
+            </div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-red rounded-full blur-[100px] opacity-20 -mb-48 -ml-48"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-yellow rounded-full blur-[80px] opacity-10 -mt-20 -mr-20"></div>
+
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Text Content -->
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-red/10 border border-brand-red/20 text-brand-yellow px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Aktuelle Woche</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
+                        Die besten Angebote <br>
+                        <span class="text-brand-yellow font-script text-6xl lg:text-7xl">frisch gezapft</span>
+                    </h1>
+                    <p class="text-brand-light/80 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                        Entdecken Sie unsere aktuellen Wochenknüller und sparen Sie bei Ihrem nächsten Einkauf. Gültig in allen teilnehmenden Märkten.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#" class="px-8 py-4 bg-brand-red text-white font-bold rounded-xl hover:bg-red-700 transition-colors shadow-glow flex items-center justify-center gap-3 group">
+                            <i class="fa-solid fa-file-pdf text-xl"></i>
+                            <span>Prospekt öffnen</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#highlights" class="px-8 py-4 bg-white/10 text-white border border-white/20 font-bold rounded-xl hover:bg-white/20 transition-colors flex items-center justify-center gap-2">
+                            <span>Highlights ansehen</span>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center justify-center lg:justify-start gap-2 text-sm text-brand-light/60">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Gültig vom 27.05. bis 01.06.2026</span>
+                    </div>
+                </div>
+
+                <!-- Brochure Preview -->
+                <div class="flex-1 w-full max-w-md lg:max-w-lg relative perspective-1000 group">
+                    <!-- Glow effect behind -->
+                    <div class="absolute inset-0 bg-brand-yellow blur-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 rounded-full"></div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-6 -right-6 z-20 bg-brand-red text-white w-24 h-24 rounded-full flex flex-col items-center justify-center shadow-lg transform rotate-12 group-hover:rotate-0 transition-transform duration-300 border-4 border-white/10">
+                        <span class="text-xs font-bold uppercase">Nur diese</span>
+                        <span class="text-xl font-bold">Woche</span>
+                    </div>
+
+                    <!-- Brochure Image Container -->
+                    <div class="relative z-10 transform group-hover:-translate-y-2 transition-transform duration-500 ease-out">
+                         <div class="h-[500px] w-full rounded-2xl overflow-hidden bg-white shadow-2xl border-8 border-white/10 relative">
+                             <!-- Simulate PDF Cover -->
+                             <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/584e321826-26e871092ff0977adc3b.png" alt="German supermarket flyer cover for beverages, beer, soda, water, vibrant colors, text" />
+                             
+                             <!-- Overlay on hover -->
+                             <div class="absolute inset-0 bg-brand-blue/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                 <div class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                     <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-brand-red text-2xl mx-auto mb-4 shadow-lg">
+                                         <i class="fa-solid fa-download"></i>
+                                     </div>
+                                     <span class="text-white font-bold text-lg">Jetzt herunterladen</span>
+                                     <span class="block text-white/70 text-sm mt-1">PDF (4.5 MB)</span>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <!-- Pages effect underneath -->
+                         <div class="absolute top-2 left-2 right-2 bottom-0 bg-white rounded-2xl -z-10 transform rotate-1 border border-gray-200"></div>
+                         <div class="absolute top-4 left-4 right-4 bottom-0 bg-white rounded-2xl -z-20 transform -rotate-1 border border-gray-200"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Teaser Section -->
+        <section id="highlights" class="max-w-7xl mx-auto w-full px-8 py-16">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-brand-blue">Top-Highlights der Woche</h2>
+                    <p class="text-gray-500 mt-2">Ausgewählte Aktionen und saisonale Empfehlungen</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-blue hover:border-brand-blue transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-blue hover:border-brand-blue transition-colors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Highlights Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Highlight 1 -->
+                <article class="group cursor-pointer">
+                    <div class="h-64 overflow-hidden rounded-2xl relative mb-4 shadow-card">
+                        <div class="absolute top-4 left-4 bg-brand-yellow text-brand-blue text-xs font-bold px-3 py-1.5 rounded-full z-10">
+                            Saison-Start
+                        </div>
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/2a6f8e38ec-37b69791014aae52ccaf.png" alt="Grilling season start, bbq with beer bottles in ice bucket, sunny garden atmosphere" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="px-2">
+                        <span class="text-brand-red text-sm font-bold uppercase tracking-wider mb-2 block">Grill-Saison</span>
+                        <h3 class="text-xl font-bold text-brand-blue group-hover:text-brand-red transition-colors mb-2">
+                            Endlich wieder angrillen: Das passt dazu
+                        </h3>
+                        <p class="text-gray-600 text-sm line-clamp-2 mb-3">
+                            Entdecken Sie unsere Empfehlungen für das perfekte BBQ. Von herbem Pils bis zur erfrischenden Fassbrause.
+                        </p>
+                        <span class="text-brand-blue font-bold text-sm border-b border-brand-blue pb-0.5 group-hover:border-brand-red group-hover:text-brand-red transition-colors">Mehr erfahren</span>
+                    </div>
+                </article>
+
+                <!-- Highlight 2 -->
+                <article class="group cursor-pointer">
+                    <div class="h-64 overflow-hidden rounded-2xl relative mb-4 shadow-card">
+                        <div class="absolute top-4 left-4 bg-brand-red text-white text-xs font-bold px-3 py-1.5 rounded-full z-10">
+                            Gewinnspiel
+                        </div>
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/d4598dba28-6a0f1cc9139cef3ab0f4.png" alt="Crate of beer with football items, soccer ball, fan scarf, stadium background" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="px-2">
+                        <span class="text-brand-red text-sm font-bold uppercase tracking-wider mb-2 block">EM 2026</span>
+                        <h3 class="text-xl font-bold text-brand-blue group-hover:text-brand-red transition-colors mb-2">
+                            Gewinne Tickets für das Finale!
+                        </h3>
+                        <p class="text-gray-600 text-sm line-clamp-2 mb-3">
+                            Kaufen Sie einen Kasten Aktionsbier und laden Sie Ihren Kassenbon hoch. Mit etwas Glück sind Sie live dabei.
+                        </p>
+                        <span class="text-brand-blue font-bold text-sm border-b border-brand-blue pb-0.5 group-hover:border-brand-red group-hover:text-brand-red transition-colors">Mehr erfahren</span>
+                    </div>
+                </article>
+
+                <!-- Highlight 3 -->
+                <article class="group cursor-pointer">
+                    <div class="h-64 overflow-hidden rounded-2xl relative mb-4 shadow-card">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-full z-10">
+                            Neu im Sortiment
+                        </div>
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/ed825aa91f-dbec77ee0732496c22b2.png" alt="Close up of refreshing colorful lemonade glass bottles with fruits, summer vibe" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="px-2">
+                        <span class="text-brand-red text-sm font-bold uppercase tracking-wider mb-2 block">Erfrischung</span>
+                        <h3 class="text-xl font-bold text-brand-blue group-hover:text-brand-red transition-colors mb-2">
+                            Sommer-Limos: Jetzt probieren
+                        </h3>
+                        <p class="text-gray-600 text-sm line-clamp-2 mb-3">
+                            Fruchtig, spritzig und nicht zu süß. Unsere neuen Limonaden sind der perfekte Begleiter für heiße Tage.
+                        </p>
+                        <span class="text-brand-blue font-bold text-sm border-b border-brand-blue pb-0.5 group-hover:border-brand-red group-hover:text-brand-red transition-colors">Mehr erfahren</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Product Categories Teaser -->
+        <section class="bg-white py-16 border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-brand-blue mb-4">Unser Sortiment entdecken</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto">Nicht das Richtige im Angebot? Stöbern Sie durch unsere riesige Auswahl an Getränken.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Wasser</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-beer-mug-empty"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Bier</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-apple-whole"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Saft</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bottle-droplet"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Limo & Cola</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wine-glass"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Wein</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center gap-3 p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all border border-gray-100 group text-center">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-martini-glass"></i>
+                        </div>
+                        <span class="font-bold text-gray-700 group-hover:text-brand-blue">Spirituosen</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archive Section -->
+        <section id="archive" class="max-w-7xl mx-auto w-full px-8 py-16">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-brand-blue">Prospekt-Archiv</h2>
+                    <p class="text-gray-500 mt-2">Verpasste Angebote der letzten Wochen</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Archive Item -->
+                <div class="group cursor-pointer">
+                    <div class="h-72 overflow-hidden rounded-xl bg-white shadow-card mb-3 border-4 border-gray-100 relative">
+                        <img class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/584e321826-26e871092ff0977adc3b.png" alt="Previous week beverage flyer" />
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-colors">
+                            <i class="fa-solid fa-file-pdf text-white text-4xl opacity-80 group-hover:opacity-0 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-bold text-gray-700">KW 20/2026</p>
+                        <p class="text-xs text-gray-400">13.05. - 19.05.</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="h-72 overflow-hidden rounded-xl bg-white shadow-card mb-3 border-4 border-gray-100 relative">
+                        <img class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/584e321826-26e871092ff0977adc3b.png" alt="Previous week beverage flyer" />
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-colors">
+                            <i class="fa-solid fa-file-pdf text-white text-4xl opacity-80 group-hover:opacity-0 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-bold text-gray-700">KW 19/2026</p>
+                        <p class="text-xs text-gray-400">06.05. - 12.05.</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="h-72 overflow-hidden rounded-xl bg-white shadow-card mb-3 border-4 border-gray-100 relative">
+                        <img class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/584e321826-26e871092ff0977adc3b.png" alt="Previous week beverage flyer" />
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-colors">
+                            <i class="fa-solid fa-file-pdf text-white text-4xl opacity-80 group-hover:opacity-0 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-bold text-gray-700">KW 18/2026</p>
+                        <p class="text-xs text-gray-400">29.04. - 05.05.</p>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="h-72 overflow-hidden rounded-xl bg-white shadow-card mb-3 border-4 border-gray-100 relative">
+                        <img class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/584e321826-26e871092ff0977adc3b.png" alt="Previous week beverage flyer" />
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-colors">
+                            <i class="fa-solid fa-file-pdf text-white text-4xl opacity-80 group-hover:opacity-0 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-bold text-gray-700">KW 17/2026</p>
+                        <p class="text-xs text-gray-400">22.04. - 28.04.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button class="px-6 py-3 border-2 border-brand-blue text-brand-blue font-bold rounded-xl hover:bg-brand-blue hover:text-white transition-colors">
+                    Alle Prospekte anzeigen
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-brand-blue text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img src="https://devshorifultechnosys.com/wp-content/uploads/2026/01/Logo-GetrankeLAND-rund-bunt.png" alt="Getränke Land Logo" class="h-20 w-auto object-contain">
+                    <p class="text-white/70 text-sm leading-relaxed">Ihr regionaler Getränkehändler mit 39 Märkten. Wir lieben Vielfalt.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Schnellzugriff</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Marktfinder</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Angebote</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Services</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Jobs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Informationen</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Über uns</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Nachhaltigkeit</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Sponsoring</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-brand-yellow transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Folgen Sie uns</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-yellow hover:text-brand-blue transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-yellow hover:text-brand-blue transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-white/60">
+                <p>&copy; 2026 Getränke Land. Alle Rechte vorbehalten.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-brand-yellow transition-colors">Impressum</a>
+                    <a href="#" class="hover:text-brand-yellow transition-colors">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
